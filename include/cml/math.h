@@ -19,6 +19,7 @@
 #define CML_EPSILON 1e-9
 
 /* ==============================================================================
+ *
  * cml_is_close
  *
  * Compare two doubles for approximate equality using both absolute and

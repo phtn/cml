@@ -61,6 +61,8 @@ make example-matrix
 make example-analysis
 make example-csv-analysis
 make example-linear-regression
+make example-housing-regression
+make example-housing-prediction ROW=3
 make example-xor
 make example-model-workflow
 
@@ -97,6 +99,41 @@ Put the target in the last column. The ratios must add up to 1, with at least
 one row in each requested split. The example reports descriptive statistics for
 the raw columns and the row count and target mean of each split. The same file,
 ratios, and seed reproduce the same split.
+
+## Fit a house price model
+
+Run `make example-housing-regression` to fit multiple linear regression on 80%
+of the housing data with seed 48. It reports MAE, RMSE, and R² on the held-out
+20% and prints one prediction alongside its known price.
+
+To predict a house from [the sample prediction CSV](examples/houses_to_predict.csv),
+pass its row number. Row `1` is the first house after the header. The sample has
+10 rows, and the Make target defaults to row `1`.
+
+```sh
+make example-housing-prediction ROW=3
+```
+
+To choose a different prediction file, split, or seed, run the example directly.
+The prediction CSV uses the training feature headers in the same order and
+contains only feature values. Each run fits the model on the training CSV.
+
+```sh
+./build/housing_regression_example examples/housing.csv 0.8 0.2 48 \
+  --predict-row examples/houses_to_predict.csv 3
+```
+
+You can also pass the feature values directly in CSV header order.
+
+```sh
+./build/housing_regression_example examples/housing.csv 0.8 0.2 48 \
+  2050 3 12 2.5 7200 2 2 350 180 4 5 1 1 0
+```
+
+For `housing.csv`, the inputs are living area, bedrooms, age, bathrooms, lot
+area, stories, garage spaces, finished basement area, deck area, condition,
+update age, central AC, fireplace, and pool. The model learns from the synthetic
+prices in the CSV.
 
 ## Build and link the library
 

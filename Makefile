@@ -29,7 +29,8 @@ TEST_TARGETS := $(foreach name,$(TESTS),test-$(subst _,-,$(name)))
 
 .PHONY: all clean test example sanitize benchmark $(TEST_TARGETS) \
         example-vector example-matrix example-analysis example-linear-regression \
-        example-xor example-model-workflow example-csv-analysis
+        example-xor example-model-workflow example-csv-analysis \
+        example-housing-regression example-housing-prediction
 all: $(LIBRARY) $(BUILD_DIR)/cml
 
 $(BUILD_DIR):
@@ -59,7 +60,7 @@ $(BUILD_DIR)/test_%: tests/test_%.c $(LIBRARY)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -UNDEBUG $(LDFLAGS) -MMD -MP -MF $@.d -o $@ $< $(LIBRARY) $(LDLIBS)
 
 example: example-vector example-matrix example-analysis example-linear-regression \
-         example-xor example-model-workflow
+         example-xor example-model-workflow example-housing-regression
 
 example-vector: $(BUILD_DIR)/vector_example
 example-matrix: $(BUILD_DIR)/matrix_example
@@ -70,6 +71,13 @@ example-model-workflow: $(BUILD_DIR)/model_workflow
 
 example-csv-analysis: $(BUILD_DIR)/csv_analysis_example
 	$< examples/housing.csv 0.8 0.2 48
+
+example-housing-regression: $(BUILD_DIR)/housing_regression_example
+	$< examples/housing.csv 0.8 0.2 48
+
+example-housing-prediction: ROW ?= 1
+example-housing-prediction: $(BUILD_DIR)/housing_regression_example
+	$< examples/housing.csv 0.8 0.2 48 --predict-row examples/houses_to_predict.csv "$(ROW)"
 
 example-vector example-matrix example-analysis example-linear-regression \
 example-xor example-model-workflow:

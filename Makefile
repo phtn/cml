@@ -29,7 +29,7 @@ TEST_TARGETS := $(foreach name,$(TESTS),test-$(subst _,-,$(name)))
 
 .PHONY: all clean test example sanitize benchmark $(TEST_TARGETS) \
         example-vector example-matrix example-analysis example-linear-regression \
-        example-xor example-model-workflow
+        example-xor example-model-workflow example-csv-analysis
 all: $(LIBRARY) $(BUILD_DIR)/cml
 
 $(BUILD_DIR):
@@ -67,6 +67,9 @@ example-analysis: $(BUILD_DIR)/data_analysis_example
 example-linear-regression: $(BUILD_DIR)/linear_regression_example
 example-xor: $(BUILD_DIR)/xor_example
 example-model-workflow: $(BUILD_DIR)/model_workflow
+
+example-csv-analysis: $(BUILD_DIR)/csv_analysis_example
+	$< examples/housing.csv 0.8 0.2 48
 
 example-vector example-matrix example-analysis example-linear-regression \
 example-xor example-model-workflow:

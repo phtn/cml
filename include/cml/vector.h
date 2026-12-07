@@ -24,6 +24,7 @@
 #include <stddef.h>
 
 /* ===========================================================================
+ *
  * CMLVector Structure
  *
  * Contiguous heap-allocated array of double-precision floating-point numbers.
@@ -31,7 +32,8 @@
  *   data     — pointer to contiguous array of doubles (owned by the vector).
  *   size     — number of active elements in the vector.
  *   capacity — allocated capacity in number of doubles.
- * ========================================================================= */
+ * ------------------------------------------------------------------------------
+ */
 
 typedef struct CMLVector {
   double *data;

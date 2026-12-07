@@ -59,6 +59,7 @@ make example
 make example-vector
 make example-matrix
 make example-analysis
+make example-csv-analysis
 make example-linear-regression
 make example-xor
 make example-model-workflow
@@ -71,6 +72,31 @@ make benchmark
 ```
 
 ---
+
+## Analyze a CSV
+
+Run `make example-csv-analysis` to build the example and analyze the bundled
+[housing data](examples/housing.csv) with an 80/20 train/test split and seed 48.
+To pass your own CSV, split ratios, and seed, run the executable from the repo
+root. The optional validation ratio goes before the seed.
+
+```sh
+./build/csv_analysis_example examples/housing.csv 0.8 0.2 48
+./build/csv_analysis_example examples/housing.csv 0.6 0.2 0.2 48
+```
+
+The sample contains 5,000 synthetic houses with 14 numeric features. `Size (sqft)`
+is above-grade living area, and `Basement (sqft)` is finished basement area.
+Bathrooms count half baths as `0.5`. Condition runs from `1` (poor) to `5`
+(excellent), and update age measures years since construction or the last major
+renovation. Central AC, fireplace, and pool use `0` for absent and `1` for present.
+The target is synthetic price in US dollars.
+
+Use unquoted column names in the header and complete rows of finite numbers.
+Put the target in the last column. The ratios must add up to 1, with at least
+one row in each requested split. The example reports descriptive statistics for
+the raw columns and the row count and target mean of each split. The same file,
+ratios, and seed reproduce the same split.
 
 ## Build and link the library
 

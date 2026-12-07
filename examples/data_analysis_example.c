@@ -2,8 +2,10 @@
  * examples/data_analysis_example.c — CML Phase 4 Capstone Data Analysis
  *
  * Demonstrates:
- *   1. Dataset creation & validation (Housing dataset: Size, Bedrooms, Age -> Price)
- *   2. Descriptive feature and target statistics (mean, median, min, max, stddev)
+ *   1. Dataset creation & validation (Housing dataset: Size, Bedrooms, Age ->
+ * Price)
+ *   2. Descriptive feature and target statistics (mean, median, min, max,
+ * stddev)
  *   3. Data quality checks (missing/invalid values, outlier detection)
  *   4. Reproducible Fisher-Yates dataset shuffling
  *   5. Train/Test dataset splitting (80% train, 20% test)
@@ -35,17 +37,11 @@ int main(void) {
 
   /* Data: Size, Bedrooms, Age, Price */
   double raw_data[10][4] = {
-    { 850.0, 2.0, 10.0, 150000.0 },
-    { 1200.0, 3.0,  8.0, 220000.0 },
-    { 1600.0, 3.0,  5.0, 300000.0 },
-    { 2100.0, 4.0,  3.0, 420000.0 },
-    { 2500.0, 4.0,  2.0, 500000.0 },
-    { 3000.0, 5.0,  1.0, 600000.0 },
-    { 1100.0, 2.0, 15.0, 180000.0 },
-    { 1800.0, 3.0,  7.0, 340000.0 },
-    { 2200.0, 4.0,  6.0, 450000.0 },
-    { 3500.0, 5.0,  2.0, 750000.0 }
-  };
+      {850.0, 2.0, 10.0, 150000.0},  {1200.0, 3.0, 8.0, 220000.0},
+      {1600.0, 3.0, 5.0, 300000.0},  {2100.0, 4.0, 3.0, 420000.0},
+      {2500.0, 4.0, 2.0, 500000.0},  {3000.0, 5.0, 1.0, 600000.0},
+      {1100.0, 2.0, 15.0, 180000.0}, {1800.0, 3.0, 7.0, 340000.0},
+      {2200.0, 4.0, 6.0, 450000.0},  {3500.0, 5.0, 2.0, 750000.0}};
 
   for (size_t i = 0; i < n_samples; ++i) {
     ds->X->data[i * n_features + 0] = raw_data[i][0];
@@ -119,7 +115,7 @@ int main(void) {
 
   /* 6. Shuffle & Split */
   CMLDataset *train = NULL, *test = NULL;
-  cml_dataset_split(ds, 0.8, 0.2, 0.0, true, 42, &train, &test, NULL);
+  cml_dataset_split(ds, 0.8, 0.2, 0.0, true, 48, &train, &test, NULL);
 
   printf("DATA SPLIT (Seed 42)\n");
   printf("----------------------------------------\n");
@@ -133,8 +129,10 @@ int main(void) {
   cml_standard_scaler_fit(scaler, train->X);
   printf("Scaler fitted on:  Training set only\n");
 
-  CMLMatrix *X_train_scaled = cml_matrix_create(train->num_samples, train->num_features);
-  CMLMatrix *X_test_scaled = cml_matrix_create(test->num_samples, test->num_features);
+  CMLMatrix *X_train_scaled =
+      cml_matrix_create(train->num_samples, train->num_features);
+  CMLMatrix *X_test_scaled =
+      cml_matrix_create(test->num_samples, test->num_features);
 
   cml_standard_scaler_transform(scaler, train->X, X_train_scaled);
   cml_standard_scaler_transform(scaler, test->X, X_test_scaled);
